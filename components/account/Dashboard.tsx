@@ -3,7 +3,9 @@
 import { useAuthActions } from "@convex-dev/auth/react";
 import { useMutation, useQuery } from "convex/react";
 import { anyApi } from "convex/server";
+import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
+import { INTERESTS, interestLabel } from "./interests";
 import Publisher from "./Publisher";
 import Skeleton from "@/components/Skeleton";
 
@@ -21,15 +23,6 @@ type Profile = {
   about: string;
   joined: number;
 };
-
-const INTERESTS: [string, string][] = [
-  ["volunteer", "Volunteering"],
-  ["partner", "Partnering as an organisation"],
-  ["donor", "Supporting the work"],
-  ["farmer", "Farming and producer groups"],
-  ["learner", "Training and learning"],
-  ["other", "Something else"],
-];
 
 export default function Dashboard() {
   const me = useQuery(api.profile.me) as Profile | null | undefined;
@@ -51,8 +44,29 @@ export default function Dashboard() {
   return (
     <>
       <DashboardView me={me} onSignOut={() => void signOut()} onSave={update} />
+      <MembersLink />
       <Publisher />
     </>
+  );
+}
+
+/* For admins only: the way to the members dashboard. */
+function MembersLink() {
+  const isAdmin = useQuery(api.content.isAdmin) as boolean | undefined;
+  if (!isAdmin) return null;
+  return (
+    <section className="acard" aria-labelledby="members-link-title">
+      <h2 className="acard__title" id="members-link-title">
+        Members
+      </h2>
+      <p className="acard__text">
+        See everyone who has signed in, with the name, phone number and other details each
+        member has added, and download the list.
+      </p>
+      <Link className="button" href="/account/members">
+        Open the members dashboard
+      </Link>
+    </section>
   );
 }
 
@@ -72,7 +86,7 @@ function DashboardView({
     month: "long",
     year: "numeric",
   });
-  const interest = INTERESTS.find(([v]) => v === me.interest)?.[1];
+  const interest = interestLabel(me.interest);
 
   return (
     <div className="dash">

@@ -2769,3 +2769,149 @@ a.contact__way:hover {
 .alink--danger {
   color: var(--earth);
 }
+
+/* ---------- members dashboard (admins only) ---------- */
+/* A button set in an account card keeps its own width. */
+.acard > .button {
+  justify-self: start;
+}
+.members {
+  display: grid;
+  gap: 1.25rem;
+}
+/* The headline counts, one plain tile each. */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem;
+}
+.kpi {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 1.25rem 1.4rem;
+  background: var(--card);
+  border: 1px solid var(--ink-line);
+  border-radius: 14px;
+}
+.kpi dt {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.kpi dd {
+  font-family: var(--font-ui-stack);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--forest);
+}
+/* Search, the two choices and the download, in one row that wraps. */
+.members__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+.members__tools .field {
+  flex: 1 1 12rem;
+}
+/* The search box and the two choices stand the same height. */
+.members__tools input,
+.members__tools select {
+  height: 3rem;
+}
+.members__tools .members__search {
+  flex: 3 1 18rem;
+}
+.members__csv {
+  flex: none;
+}
+.members__count {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+/* The table scrolls sideways on a phone; the name column stays in view. */
+.members__scroll {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--ink-line);
+  border-radius: 14px;
+}
+.mtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.mtable th,
+.mtable td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ink-line);
+}
+.mtable td {
+  min-width: 8rem;
+  overflow-wrap: anywhere;
+}
+.mtable td:nth-child(2) {
+  min-width: 14rem;
+}
+.mtable thead th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--leaf-deep);
+  background: var(--paper-warm);
+  white-space: nowrap;
+}
+.mtable thead th:first-child,
+.mtable th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.mtable th[scope="row"] {
+  min-width: 11rem;
+  max-width: 16rem;
+  font-weight: 600;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+.mtable tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.mtable tbody tr:hover > * {
+  background: var(--tint-sprout);
+}
+.mtable a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.mtable__none {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.mtable__about {
+  margin-top: 0.35rem;
+  font-weight: 400;
+}
+.mtable__about summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--leaf-deep);
+}
+.mtable__about p {
+  margin-top: 0.35rem;
+  max-width: 40ch;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+@media (max-width: 640px) {
+  .kpi {
+    padding: 1rem 1.1rem;
+  }
+  .mtable th[scope="row"] {
+    min-width: 8rem;
+    max-width: 10rem;
+  }
+}
