@@ -1,22 +1,9 @@
-import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 import { ConvexError } from "convex/values";
-import type { QueryCtx } from "./_generated/server";
 import { mutation, query } from "./_generated/server";
+import { adminId } from "./admins";
 
-/* Admins are the email addresses listed in ADMIN_EMAILS (comma separated)
-   on the Convex deployment. Only they can publish or remove items. */
-async function adminId(ctx: QueryCtx) {
-  const id = await getAuthUserId(ctx);
-  if (!id) return null;
-  const user = await ctx.db.get(id);
-  const email = user?.email?.toLowerCase();
-  const admins = (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-  return email && admins.includes(email) ? id : null;
-}
+/* Only admins (ADMIN_EMAILS, see admins.ts) can publish or remove items. */
 
 const kind = v.union(v.literal("news"), v.literal("gallery"), v.literal("publication"));
 
